@@ -1,0 +1,137 @@
+.ngd-intiface {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ngd-intiface[hidden],
+.ngd-dial[hidden],
+.ngd-device-pop[hidden] {
+  display: none !important;
+}
+
+.ngd-intiface__button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(22, 26, 35, 0.9);
+  color: var(--text-muted);
+  border-radius: 999px;
+  height: 30px;
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  max-width: 240px;
+}
+
+.ngd-intiface__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #64748b;
+  flex: 0 0 auto;
+}
+
+.ngd-intiface__dot.is-connected {
+  background: #34d399;
+}
+
+.ngd-intiface__dot.is-scanning,
+.ngd-intiface__dot.is-connecting {
+  background: #fbbf24;
+}
+
+.ngd-intiface__dot.is-error,
+.ngd-intiface__dot.is-disconnected {
+  background: #f87171;
+}
+
+.ngd-device-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  min-width: 220px;
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: #161a23;
+  box-shadow: var(--shadow-glass);
+}
+
+.ngd-device-pop p {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.ngd-device-pop ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.ngd-device-pop li {
+  display: grid;
+  gap: 2px;
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.ngd-device-pop span {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.ngd-dial {
+  display: none !important;
+}
+
+.ngd-dial__ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  opacity: var(--dial-opacity, 0.18);
+  transform: scale(0.86);
+  will-change: transform;
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.28);
+}
+
+.ngd-dial__ring.is-running {
+  animation: ngd-dial-pulse var(--dial-period, 800ms) ease-in-out infinite;
+}
+
+.ngd-dial__guide {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ngd-dial__audio {
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 8px;
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@keyframes ngd-dial-pulse {
+  0%,
+  100% {
+    transform: scale(0.86);
+  }
+  50% {
+    transform: scale(1);
+  }
+}

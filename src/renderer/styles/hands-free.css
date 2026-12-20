@@ -1,0 +1,58 @@
+.ngd-keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4em;
+  height: 1.4em;
+  margin-right: 0.45em;
+  padding: 0 0.28em;
+  border: 1px solid #252b3b;
+  border-radius: 6px;
+  background: #161a23;
+  color: #f8fafc;
+  font: 700 11px/1 "Cascadia Mono", "Segoe UI Mono", ui-monospace, sans-serif;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+  pointer-events: none;
+}
+
+#ngd-pinned-media-dock {
+  position: relative;
+  top: auto;
+  z-index: 1;
+  width: fit-content;
+  max-width: 94%;
+  margin: 0 auto 14px auto;
+  padding: 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+[data-ngd-docked='true'] {
+  display: none !important;
+}
+
+#ngd-pinned-media-dock[hidden] {
+  display: none !important;
+}
+
+#ngd-pinned-media-dock video,
+#ngd-pinned-media-dock img {
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  max-width: 92vw !important;
+  max-height: 36vh !important;
+  object-fit: contain !important;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  background: transparent !important;
+}

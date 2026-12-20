@@ -1,0 +1,50 @@
+name: Request an Approved Game Profile
+description: Suggest a Twine, HTML5, or Desktop game for the official NGD approved profile list (plain text only—do not upload game files).
+title: "Profile request: "
+labels:
+  - profile-request
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Plain text only. Do not upload game files, archives, or artwork.
+  - type: input
+    id: title
+    attributes:
+      label: Game Title
+      placeholder: Game title
+    validations:
+      required: true
+  - type: input
+    id: creator
+    attributes:
+      label: Creator Name
+      placeholder: Creator or studio name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official Creator Page or TFindex Link
+      description: itch.io, TFGames, Patreon, or TFindex URL
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Game Engine
+      options:
+        - Twine / SugarCube
+        - Harlowe
+        - HTML5
+        - Desktop App (.exe / .app)
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional plain-text notes or scene tags. Do not attach files.
+    validations:
+      required: false

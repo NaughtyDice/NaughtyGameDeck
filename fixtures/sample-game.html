@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>NGD local passage test</title>
+    <style>
+      body {
+        margin: 0;
+        background: #12151c;
+        color: #f8fafc;
+        font: 16px/1.5 sans-serif;
+      }
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        padding: 12px;
+      }
+      .toolbar button {
+        border: 1px solid #252b3b;
+        background: #161a23;
+        color: inherit;
+        border-radius: 8px;
+        padding: 6px 10px;
+      }
+      .passage {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 24px 20px 80vh;
+      }
+      .passage a {
+        color: #f0abfc;
+      }
+      video {
+        width: min(100%, 640px);
+        height: 180px;
+        background: #0d0f14;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <button type="button" data-set="tease">Tease</button>
+      <button type="button" data-set="loop">Steady loop</button>
+      <button type="button" data-set="peak">Peak</button>
+      <button type="button" data-set="multi">Two choices</button>
+      <button type="button" data-media="on">Show loop</button>
+      <button type="button" data-media="off">Hide loop</button>
+    </div>
+    <video id="loop" loop muted playsinline hidden></video>
+    <div id="passage" class="passage" data-tags="tease">
+      <p id="copy">A quiet tease. One choice is ready.</p>
+      <p id="status">Waiting for a choice.</p>
+      <p id="choices"><a class="link-internal" href="#next">Continue</a></p>
+    </div>
+    <script>
+      const passage = document.querySelector('#passage');
+      const copy = document.querySelector('#copy');
+      const choices = document.querySelector('#choices');
+      const status = document.querySelector('#status');
+      const loop = document.querySelector('#loop');
+      passage.addEventListener('click', (event) => {
+        const link = event.target.closest('a.link-internal');
+        if (!link) return;
+        event.preventDefault();
+        status.textContent = 'Chose ' + link.textContent.trim();
+      });
+      const scenes = {
+        tease: ['tease', 'A quiet tease. One choice is ready.', '<a class="link-internal" href="#next">Continue</a>'],
+        loop: ['loop', 'The loop stays steady while the page is read.', '<a class="link-internal" href="#next">Keep going</a>'],
+        peak: ['peak', 'The peak arrives.', '<a class="link-internal" href="#next">Finish</a>'],
+        multi: ['tease', 'Two choices are on the page.', '<a class="link-internal" href="#a">Left path</a> <a class="link-internal" href="#b">Right path</a>'],
+      };
+      document.querySelector('.toolbar').addEventListener('click', (event) => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        const scene = scenes[button.dataset.set];
+        if (scene) {
+          passage.dataset.tags = scene[0];
+          copy.textContent = scene[1];
+          choices.innerHTML = scene[2];
+        }
+        if (button.dataset.media === 'on') loop.hidden = false;
+        if (button.dataset.media === 'off') loop.hidden = true;
+      });
+    </script>
+  </body>
+</html>

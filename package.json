@@ -1,0 +1,60 @@
+{
+  "name": "naughty-game-deck",
+  "productName": "NaughtyGameDeck",
+  "version": "0.1.0",
+  "description": "Ultra-lite Electron control deck with safety-first hardware limits.",
+  "author": "NaughtyGameDeck",
+  "license": "UNLICENSED",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NaughtyDice/NaughtyGameDeck"
+  },
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "postinstall": "node scripts/ensure-electron.mjs",
+    "dev": "vite",
+    "start": "vite",
+    "prebuild": "node scripts/check-approved-profiles.mjs",
+    "build": "npm run typecheck && vite build",
+    "dist:win": "npm run build && electron-builder --win nsis portable",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.electron.json",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "buttplug": "^5.0.2"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^24.10.4",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0",
+    "vite-plugin-electron": "^0.29.0"
+  },
+  "build": {
+    "appId": "com.naughtydice.naughtygamedeck",
+    "productName": "NaughtyGameDeck",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "extraResources": [
+      "approved-profiles/**/*",
+      "LICENSE-THIRD-PARTY.md"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  }
+}
